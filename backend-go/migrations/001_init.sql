@@ -1,76 +1,66 @@
 -- 001_init.sql
--- Initial schema for Condotel Website & CMS (by KEO SOKHENG)
-
-CREATE TABLE IF NOT EXISTS admin_users (
-    id              BIGSERIAL PRIMARY KEY,
-    email           TEXT NOT NULL UNIQUE,
-    full_name       TEXT NOT NULL,
-    password_hash   TEXT NOT NULL,
-    role            VARCHAR(32) NOT NULL DEFAULT 'Super Admin',
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
+-- TiDB Cloud Starter (MySQL-compatible) schema for Condotel Website & CMS
 
 CREATE TABLE IF NOT EXISTS site_settings (
     id                  INT PRIMARY KEY DEFAULT 1,
-    brand_name          TEXT NOT NULL DEFAULT 'CONDOTEL',
-    hero_title          TEXT NOT NULL,
-    hero_subtitle_lead  TEXT NOT NULL,
-    hero_subtitle_rest  TEXT NOT NULL,
-    hero_cta_label      TEXT NOT NULL,
+    brand_name          VARCHAR(120) NOT NULL DEFAULT 'CONDOTEL',
+    hero_title          VARCHAR(255) NOT NULL,
+    hero_subtitle_lead  VARCHAR(255) NOT NULL,
+    hero_subtitle_rest  VARCHAR(255) NOT NULL,
+    hero_cta_label      VARCHAR(120) NOT NULL,
     why_lead_strong     TEXT NOT NULL,
     why_lead_muted      TEXT NOT NULL,
-    contact_email       TEXT NOT NULL,
-    contact_phone       TEXT NOT NULL,
-    head_office         TEXT NOT NULL,
-    updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    contact_email       VARCHAR(255) NOT NULL,
+    contact_phone       VARCHAR(80) NOT NULL,
+    head_office         VARCHAR(255) NOT NULL,
+    updated_at          TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS properties (
-    id              BIGSERIAL PRIMARY KEY,
-    type            VARCHAR(24) NOT NULL CHECK (type IN ('buy', 'rent', 'condotel')),
-    title           TEXT NOT NULL,
-    neighborhood    TEXT NOT NULL,
-    price_display   TEXT NOT NULL,
-    price_band      VARCHAR(24) NOT NULL CHECK (price_band IN ('under2m', 'over2m')),
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    type            VARCHAR(24) NOT NULL,
+    title           VARCHAR(255) NOT NULL,
+    neighborhood    VARCHAR(255) NOT NULL,
+    price_display   VARCHAR(100) NOT NULL,
+    price_band      VARCHAR(24) NOT NULL,
     meta            TEXT NOT NULL,
     image_url       TEXT NOT NULL,
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_properties_type (type),
+    INDEX idx_properties_neighborhood (neighborhood)
 );
 
 CREATE TABLE IF NOT EXISTS testimonials (
-    id              BIGSERIAL PRIMARY KEY,
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
     author          VARCHAR(120) NOT NULL,
     quote           TEXT NOT NULL,
     rating          INT NOT NULL DEFAULT 5,
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS articles (
-    id              BIGSERIAL PRIMARY KEY,
-    published_date  DATE NOT NULL,
-    title           TEXT NOT NULL,
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    published_date  VARCHAR(32) NOT NULL,
+    title           VARCHAR(255) NOT NULL,
     excerpt         TEXT NOT NULL,
     image_url       TEXT NOT NULL,
-    body_paragraphs JSONB NOT NULL DEFAULT '[]'::jsonb,
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    body_paragraphs JSON NOT NULL,
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS inquiries (
-    id              BIGSERIAL PRIMARY KEY,
-    topic           TEXT NOT NULL,
-    full_name       TEXT NOT NULL,
-    email           TEXT NOT NULL,
-    note            TEXT NOT NULL DEFAULT '',
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    topic           VARCHAR(255) NOT NULL,
+    full_name       VARCHAR(255) NOT NULL,
+    email           VARCHAR(255) NOT NULL,
+    note            TEXT NOT NULL,
     is_read         BOOLEAN NOT NULL DEFAULT FALSE,
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_inquiries_created_at (created_at)
 );
 
 CREATE TABLE IF NOT EXISTS newsletter_subscribers (
-    id              BIGSERIAL PRIMARY KEY,
-    email           TEXT NOT NULL UNIQUE,
-    subscribed_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    email           VARCHAR(255) NOT NULL UNIQUE,
+    subscribed_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-
-CREATE INDEX IF NOT EXISTS idx_properties_type ON properties (type);
-CREATE INDEX IF NOT EXISTS idx_properties_neighborhood ON properties (neighborhood);
-CREATE INDEX IF NOT EXISTS idx_inquiries_created_at ON inquiries (created_at DESC);

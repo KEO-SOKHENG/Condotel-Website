@@ -29,8 +29,9 @@ func writeJSON(w http.ResponseWriter, status int, payload any) {
 
 func (a *API) Health(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{
-		"status":  "ok",
-		"service": "condotel-cms-go-backend",
+		"status":   "ok",
+		"service":  "condotel-cms-go-backend",
+		"database": a.Store.DatabaseMode(),
 	})
 }
 

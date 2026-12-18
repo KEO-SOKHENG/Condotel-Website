@@ -4,16 +4,35 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 	"time"
 
+	"condotel-backend/internal/db"
 	"condotel-backend/internal/handlers"
 	"condotel-backend/internal/middleware"
 	"condotel-backend/internal/store"
 )
 
 func corsMiddleware(next http.Handler) http.Handler {
+	allowedRaw := strings.TrimSpace(os.Getenv("CORS_ALLOWED_ORIGINS"))
+	allowedSet := make(map[string]bool)
+	if allowedRaw != "" {
+		for _, item := range strings.Split(allowedRaw, ",") {
+			trimmed := strings.TrimSpace(item)
+			if trimmed != "" {
+				allowedSet[trimmed] = true
+			}
+		}
+	}
+
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Access-Control-Allow-Origin", "*")
+		origin := r.Header.Get("Origin")
+		if len(allowedSet) == 0 {
+			w.Header().Set("Access-Control-Allow-Origin", "*")
+		} else if origin != "" && allowedSet[origin] {
+			w.Header().Set("Access-Control-Allow-Origin", origin)
+			w.Header().Set("Vary", "Origin")
+		}
 		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
 		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
 		if r.Method == http.MethodOptions {
@@ -25,12 +44,21 @@ func corsMiddleware(next http.Handler) http.Handler {
 }
 
 func main() {
-	port := os.Getenv("PORT")
+	host := strings.TrimSpace(os.Getenv("HOST"))
+	port := strings.TrimSpace(os.Getenv("PORT"))
 	if port == "" {
 		port = "8081"
 	}
 
-	repo := store.New()
+	tidbConn, err := db.ConnectTiDB()
+	if err != nil {
+		log.Printf("WARNING: TiDB connection failed (%v); falling back to in-memory store", err)
+	}
+	if tidbConn != nil {
+		defer tidbConn.Close()
+	}
+
+	repo := store.New(tidbConn)
 	api := handlers.New(repo)
 
 	mux := http.NewServeMux()
@@ -63,13 +91,14 @@ func main() {
 	mux.HandleFunc("POST /api/admin/testimonials", middleware.RequireAdmin(repo, api.AdminCreateTestimonial))
 	mux.HandleFunc("DELETE /api/admin/testimonials/{id}", middleware.RequireAdmin(repo, api.AdminDeleteTestimonial))
 
+	addr := host + ":" + port
 	srv := &http.Server{
-		Addr:              ":" + port,
+		Addr:              addr,
 		Handler:           corsMiddleware(mux),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 
-	log.Printf("Condotel CMS Go backend listening on http://localhost:%s", port)
+	log.Printf("Condotel CMS Go backend listening on http://%s (db=%s)", addr, repo.DatabaseMode())
 	if err := srv.ListenAndServe(); err != nil {
 		log.Fatal(err)
 	}
