@@ -8,51 +8,43 @@ interface PagesContext {
 }
 
 export async function onRequest(context: PagesContext): Promise<Response> {
-  const backendOrigin = (context.env.BACKEND_ORIGIN || '').trim().replace(/\/+$/, '');
-  if (!backendOrigin) {
+  const { request, env } = context;
+  const origin = (env.BACKEND_ORIGIN || '').replace(/\/+$/, '');
+
+  if (!origin) {
     return new Response(
-      JSON.stringify({
-        error: 'BACKEND_ORIGIN is not configured in Cloudflare Pages environment variables.',
-      }),
+      JSON.stringify({ error: 'BACKEND_ORIGIN is not configured in Cloudflare Pages' }),
       {
         status: 502,
-        headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
       }
     );
   }
 
-  const incomingUrl = new URL(context.request.url);
-  const upstreamUrl = `${backendOrigin}${incomingUrl.pathname}${incomingUrl.search}`;
+  const incomingUrl = new URL(request.url);
+  const targetUrl = `${origin}${incomingUrl.pathname}${incomingUrl.search}`;
 
-  const forwardHeaders = new Headers(context.request.headers);
-  forwardHeaders.delete('host');
+  const headers = new Headers(request.headers);
+  headers.delete('host');
+  headers.set('X-Forwarded-Host', incomingUrl.host);
+  headers.set('X-Forwarded-Proto', incomingUrl.protocol.replace(':', ''));
 
-  const init: RequestInit = {
-    method: context.request.method,
-    headers: forwardHeaders,
+  const method = request.method.toUpperCase();
+  const hasBody = method !== 'GET' && method !== 'HEAD';
+
+  const upstreamRes = await fetch(targetUrl, {
+    method,
+    headers,
+    body: hasBody ? request.body : undefined,
     redirect: 'manual',
-  };
+  });
 
-  if (context.request.method !== 'GET' && context.request.method !== 'HEAD') {
-    init.body = context.request.body;
-  }
+  const responseHeaders = new Headers(upstreamRes.headers);
+  responseHeaders.set('Cache-Control', 'no-store');
 
-  try {
-    const upstreamRes = await fetch(upstreamUrl, init);
-    const outHeaders = new Headers(upstreamRes.headers);
-    outHeaders.set('Cache-Control', 'no-store');
-    return new Response(upstreamRes.body, {
-      status: upstreamRes.status,
-      statusText: upstreamRes.statusText,
-      headers: outHeaders,
-    });
-  } catch {
-    return new Response(
-      JSON.stringify({ error: 'Upstream Condotel Render API is currently unreachable.' }),
-      {
-        status: 502,
-        headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
-      }
-    );
-  }
+  return new Response(upstreamRes.body, {
+    status: upstreamRes.status,
+    statusText: upstreamRes.statusText,
+    headers: responseHeaders,
+  });
 }
