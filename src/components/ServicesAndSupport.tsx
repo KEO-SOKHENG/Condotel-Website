@@ -1,3 +1,4 @@
+import { E } from '../studio/E';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import type { ActiveModal } from '../types';
@@ -57,12 +58,12 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
   return (
     <>
       {/* 8. DARK SLATE-NAVY MONUMENTAL SERVICES LIST */}
-      <section id="services" className="bg-[#0F172A] pt-[clamp(5rem,9.5vw,9.5rem)] pb-[clamp(3.5rem,6vw,5.5rem)] text-white">
+      <E as="section" k="sec.services" id="services" className="bg-[#0F172A] pt-[clamp(5rem,9.5vw,9.5rem)] pb-[clamp(3.5rem,6vw,5.5rem)] text-white">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10 lg:px-16">
           <div className="mb-[clamp(3rem,6vw,5.5rem)] grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(180px,34%)_1fr] md:gap-16">
             <span className="inline-flex items-center gap-2 font-mono text-[0.8rem] font-medium text-[#60A5FA] uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
-              Services
+              <E k="services.eyebrow">Services</E>
             </span>
             <motion.h2
               initial={{ opacity: 0, y: 26 }}
@@ -71,8 +72,8 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
               transition={{ duration: 0.8, ease: EASE }}
               className="text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.06] font-normal tracking-[-0.03em]"
             >
-              <span className="block text-white">How Condotel</span>
-              <span className="block text-[#94A3B8]">Moves With You</span>
+              <E k="services.title1" className="block text-white">{"How Condotel"}</E>
+              <E k="services.title2" className="block text-[#94A3B8]">{"Moves With You"}</E>
             </motion.h2>
           </div>
 
@@ -92,15 +93,15 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
                   <span className="mt-0.5 inline-flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full border border-white/30 font-mono text-[0.78rem] text-[#93C5FD] transition-colors duration-300 group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white">
                     {item.num}
                   </span>
-                  <p className="max-w-[420px] text-[0.98rem] leading-[1.55] text-slate-300">
+                  <E as="p" k={`services.item${idx + 1}.desc`} className="max-w-[420px] text-[0.98rem] leading-[1.55] text-slate-300">
                     {item.desc}
-                  </p>
+                  </E>
                 </div>
 
                 <div className="md:pr-2 md:text-right">
-                  <span className="inline-block text-[clamp(3.6rem,8.4vw,8rem)] leading-[0.95] font-light tracking-[-0.04em] text-white transition-all duration-500 ease-out group-hover:-translate-x-3.5 group-hover:text-[#93C5FD]">
+                  <E as="span" k={`services.item${idx + 1}.label`} className="inline-block text-[clamp(3.6rem,8.4vw,8rem)] leading-[0.95] font-light tracking-[-0.04em] text-white transition-all duration-500 ease-out group-hover:-translate-x-3.5 group-hover:text-[#93C5FD]">
                     {item.label}
-                  </span>
+                  </E>
                 </div>
               </motion.button>
             ))}
@@ -108,10 +109,8 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
 
           <div className="mt-[clamp(3rem,5vw,4.5rem)] flex flex-wrap items-center justify-between gap-8">
             <p className="max-w-[600px] text-[clamp(1.05rem,1.45vw,1.28rem)]">
-              <span className="text-white">Ready for a clearer move? </span>
-              <span className="text-[#94A3B8]">
-                Tell us your target city or yield goal and we’ll connect you with an advisor today.
-              </span>
+              <E k="services.ask1" className="text-white">{"Ready for a clearer move?"}</E>{' '}
+              <E k="services.ask2" className="text-[#94A3B8]">{"Tell us your target city or yield goal and we’ll connect you with an advisor today."}</E>
             </p>
 
             <motion.button
@@ -121,15 +120,15 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
               onClick={() => onOpenModal({ type: 'contact', topic: 'Get Started with Condotel' })}
               className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-[#3B82F6]/60 bg-[#2563EB]/15 px-7 py-3.5 text-[0.92rem] font-medium text-white transition-all hover:border-[#2563EB] hover:bg-[#2563EB]"
             >
-              <span>Get Started with Condotel</span>
+              <E k="services.cta">Get Started with Condotel</E>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </motion.button>
           </div>
         </div>
-      </section>
+      </E>
 
       {/* 9. SUPPORT BEYOND OWNERSHIP */}
-      <section id="support" className="bg-[#0F172A] pt-[clamp(3.5rem,6vw,5.5rem)] pb-[clamp(5rem,9.5vw,9.5rem)] text-white">
+      <E as="section" k="sec.support" id="support" className="bg-[#0F172A] pt-[clamp(3.5rem,6vw,5.5rem)] pb-[clamp(5rem,9.5vw,9.5rem)] text-white">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10 lg:px-16">
           <div className="mb-[clamp(3rem,5.5vw,4.75rem)] grid grid-cols-1 items-end gap-10 md:grid-cols-2 md:gap-20">
             <motion.h2
@@ -139,19 +138,14 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
               transition={{ duration: 0.8, ease: EASE }}
               className="text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.06] font-normal tracking-[-0.03em]"
             >
-              <span className="block text-white">Support Beyond</span>
-              <span className="block text-[#94A3B8]">Buying and Staying</span>
+              <E k="support.title1" className="block text-white">{"Support Beyond"}</E>
+              <E k="support.title2" className="block text-[#94A3B8]">{"Buying and Staying"}</E>
             </motion.h2>
 
             <div className="flex flex-col items-start gap-7">
               <p className="text-[clamp(1.05rem,1.45vw,1.3rem)] leading-[1.5]">
-                <span className="text-white">
-                  Hospitality markets never stand still — and neither do we.{' '}
-                </span>
-                <span className="text-[#94A3B8]">
-                  From tailored financing to white-glove guest operations and architectural
-                  advisory, Condotel stays beside you long after closing day.
-                </span>
+                <E k="support.body1" className="text-white">{"Hospitality markets never stand still — and neither do we."}</E>{' '}
+                <E k="support.body2" className="text-[#94A3B8]">{"From tailored financing to white-glove guest operations and architectural advisory, Condotel stays beside you long after closing day."}</E>
               </p>
 
               <motion.button
@@ -161,7 +155,7 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
                 onClick={() => onOpenModal({ type: 'contact', topic: 'Advisory Services' })}
                 className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[0.92rem] font-medium text-[#0F172A] transition-colors hover:bg-[#DBEAFE] hover:text-[#1D4ED8]"
               >
-                <span>Discover Our Services</span>
+                <E k="support.cta">Discover Our Services</E>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </motion.button>
             </div>
@@ -177,7 +171,9 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
                 transition={{ duration: 0.8, delay: idx * 0.1, ease: EASE }}
                 className="group relative aspect-[3/4.15] overflow-hidden border border-white/10 bg-[#1E293B]"
               >
-                <img
+                <E
+                  as="img"
+                  k={`support.card${idx + 1}.image`}
                   src={card.image}
                   alt={card.alt}
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-106"
@@ -187,12 +183,12 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
 
                 <div className="relative z-10 flex h-full flex-col items-start justify-between p-[clamp(1.5rem,2.6vw,2.35rem)]">
                   <div>
-                    <h3 className="mb-3 text-[clamp(1.35rem,1.9vw,1.7rem)] leading-[1.18] font-medium tracking-[-0.02em] text-white">
+                    <E as="h3" k={`support.card${idx + 1}.title`} className="mb-3 text-[clamp(1.35rem,1.9vw,1.7rem)] leading-[1.18] font-medium tracking-[-0.02em] text-white">
                       {card.title}
-                    </h3>
-                    <p className="max-w-[300px] text-[0.92rem] leading-[1.5] text-slate-200/90">
+                    </E>
+                    <E as="p" k={`support.card${idx + 1}.desc`} className="max-w-[300px] text-[0.92rem] leading-[1.5] text-slate-200/90">
                       {card.desc}
-                    </p>
+                    </E>
                   </div>
 
                   <button
@@ -200,7 +196,7 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
                     onClick={() => onOpenModal({ type: 'contact', topic: card.topic })}
                     className="group/btn inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/45 bg-white/12 px-5 py-2.5 text-[0.86rem] font-medium text-white backdrop-blur-md transition-all hover:border-[#2563EB] hover:bg-[#2563EB]"
                   >
-                    <span>Learn More</span>
+                    <E k={`support.card${idx + 1}.cta`}>Learn More</E>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
                   </button>
                 </div>
@@ -208,7 +204,7 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
             ))}
           </div>
         </div>
-      </section>
+      </E>
     </>
   );
 }

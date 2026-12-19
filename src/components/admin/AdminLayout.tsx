@@ -7,6 +7,7 @@ import {
   Inbox,
   LogOut,
   Menu,
+  PencilRuler,
   ShieldCheck,
   X,
 } from 'lucide-react';
@@ -20,6 +21,7 @@ import {
 import type { AdminUser } from '../../types';
 
 const NAV_ITEMS = [
+  { to: '/admin/studio', label: 'Visual Studio', icon: PencilRuler },
   { to: '/admin/properties', label: 'Properties', icon: Building2 },
   { to: '/admin/content', label: 'Content Studio', icon: FileEdit },
   { to: '/admin/inbox', label: 'Inbox', icon: Inbox },

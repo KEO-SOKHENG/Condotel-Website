@@ -1,5 +1,7 @@
 package models
 
+import "encoding/json"
+
 import "time"
 
 type SiteConfig struct {
@@ -83,4 +85,23 @@ type LoginRequest struct {
 type PasswordChangeRequest struct {
 	CurrentPassword string `json:"currentPassword"`
 	NewPassword     string `json:"newPassword"`
+}
+
+type StudioPage struct {
+	Draft            json.RawMessage `json:"draft"`
+	Published        json.RawMessage `json:"-"`
+	Version          int             `json:"version"`
+	PublishedVersion int             `json:"publishedVersion"`
+}
+
+type StudioVersion struct {
+	ID        int       `json:"id"`
+	Version   int       `json:"version"`
+	Author    string    `json:"author"`
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+type Media struct {
+	ContentType string
+	Data        []byte
 }

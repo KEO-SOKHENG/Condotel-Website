@@ -1,3 +1,4 @@
+import { E } from '../studio/E';
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -42,9 +43,7 @@ export function Footer({ config, onOpenModal }: FooterProps) {
           {/* Newsletter & Contact */}
           <div>
             <div className="mb-14 max-w-[460px]">
-              <h3 className="mb-4 text-[1.15rem] font-normal text-white">
-                Subscribe to Condotel Briefings
-              </h3>
+              <E as="h3" k="footer.newsletter" className="mb-4 text-[1.15rem] font-normal text-white">{"Subscribe to Condotel Briefings"}</E>
               <form
                 onSubmit={handleSubmit}
                 noValidate
@@ -86,29 +85,33 @@ export function Footer({ config, onOpenModal }: FooterProps) {
                 <span className="mb-1.5 block font-mono text-[0.74rem] text-[#94A3B8] uppercase">
                   Studio
                 </span>
-                <p className="text-[0.9rem] leading-[1.5] text-white">{config.headOffice}</p>
+                <E as="p" k="footer.office" className="text-[0.9rem] leading-[1.5] text-white">{config.headOffice}</E>
               </div>
               <div>
                 <span className="mb-1.5 block font-mono text-[0.74rem] text-[#94A3B8] uppercase">
                   Email Us
                 </span>
-                <a
+                <E
+                  as="a"
+                  k="footer.email"
                   href={`mailto:${config.contactEmail}`}
                   className="text-[0.9rem] break-all text-white transition-colors hover:text-[#60A5FA]"
                 >
                   {config.contactEmail}
-                </a>
+                </E>
               </div>
               <div>
                 <span className="mb-1.5 block font-mono text-[0.74rem] text-[#94A3B8] uppercase">
                   Call Us
                 </span>
-                <a
+                <E
+                  as="a"
+                  k="footer.phone"
                   href={`tel:${config.contactPhone}`}
                   className="text-[0.9rem] text-white transition-colors hover:text-[#60A5FA]"
                 >
                   {config.contactPhone}
-                </a>
+                </E>
               </div>
             </div>
           </div>
@@ -150,30 +153,36 @@ export function Footer({ config, onOpenModal }: FooterProps) {
 
           {/* KEO SOKHENG Portfolio Social Links */}
           <div className="flex flex-col items-start gap-3.5 pt-1">
-            <a
+            <E
+              as="a"
+              k="footer.github"
               href="https://github.com/KEO-SOKHENG"
               target="_blank"
               rel="noreferrer"
               className="text-[0.92rem] text-[#94A3B8] transition-colors hover:text-white"
             >
               GitHub
-            </a>
-            <a
+            </E>
+            <E
+              as="a"
+              k="footer.telegram"
               href="https://t.me/keosokheng"
               target="_blank"
               rel="noreferrer"
               className="text-[0.92rem] text-[#94A3B8] transition-colors hover:text-white"
             >
               Telegram
-            </a>
-            <a
+            </E>
+            <E
+              as="a"
+              k="footer.linkedin"
               href="https://linkedin.com/in/keosokheng"
               target="_blank"
               rel="noreferrer"
               className="text-[0.92rem] text-[#94A3B8] transition-colors hover:text-white"
             >
               LinkedIn
-            </a>
+            </E>
             <a
               href={`mailto:${config.contactEmail}`}
               className="text-[0.92rem] text-[#94A3B8] transition-colors hover:text-white"
@@ -197,7 +206,7 @@ export function Footer({ config, onOpenModal }: FooterProps) {
           <div className="flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-mono text-[0.76rem] text-slate-300">
             <CondotelLogo dark className="scale-90" />
             <span className="text-white/30">|</span>
-            <span>Crafted by KEO SOKHENG</span>
+            <E k="footer.credit">Crafted by KEO SOKHENG</E>
           </div>
         </motion.div>
 

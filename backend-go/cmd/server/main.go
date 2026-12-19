@@ -91,6 +91,16 @@ func main() {
 	mux.HandleFunc("POST /api/admin/testimonials", middleware.RequireAdmin(repo, api.AdminCreateTestimonial))
 	mux.HandleFunc("DELETE /api/admin/testimonials/{id}", middleware.RequireAdmin(repo, api.AdminDeleteTestimonial))
 
+	// Visual Studio
+	mux.HandleFunc("GET /api/studio/page", api.GetPublishedPage)
+	mux.HandleFunc("GET /api/media/{id}", api.GetMedia)
+	mux.HandleFunc("GET /api/admin/studio/page", middleware.RequireAdmin(repo, api.AdminGetStudioPage))
+	mux.HandleFunc("PUT /api/admin/studio/draft", middleware.RequireAdmin(repo, api.AdminSaveDraft))
+	mux.HandleFunc("POST /api/admin/studio/publish", middleware.RequireAdmin(repo, api.AdminPublish))
+	mux.HandleFunc("GET /api/admin/studio/versions", middleware.RequireAdmin(repo, api.AdminStudioVersions))
+	mux.HandleFunc("POST /api/admin/studio/versions/{id}/restore", middleware.RequireAdmin(repo, api.AdminRestoreVersion))
+	mux.HandleFunc("POST /api/admin/media", middleware.RequireAdmin(repo, api.AdminUploadMedia))
+
 	addr := host + ":" + port
 	srv := &http.Server{
 		Addr:              addr,

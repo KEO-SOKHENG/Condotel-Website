@@ -16,6 +16,7 @@ import (
 )
 
 type Store struct {
+	studio       studio
 	mu           sync.RWMutex
 	db           *sql.DB
 	siteConfig   models.SiteConfig

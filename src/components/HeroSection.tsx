@@ -1,3 +1,4 @@
+import { E } from '../studio/E';
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
@@ -28,7 +29,7 @@ export function HeroSection({ config, onOpenModal }: HeroSectionProps) {
   const cloudY = useTransform(scrollYProgress, [0, 1], [0, -45]);
 
   return (
-    <section ref={trackRef} className="relative h-[190vh] bg-[#FAFAF8]">
+    <E as="section" k="sec.hero" ref={trackRef} className="relative h-[190vh] bg-[#FAFAF8]">
       <div className="sticky top-0 flex h-screen w-full flex-col items-center justify-start overflow-hidden pt-[clamp(6rem,10.5vh,8.25rem)]">
         {/* Portfolio-Tinted Sky Backdrop */}
         <div className="hero-sky-bg absolute inset-0 z-[1]" aria-hidden="true" />
@@ -52,17 +53,19 @@ export function HeroSection({ config, onOpenModal }: HeroSectionProps) {
             className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#2563EB]/20 bg-white/75 px-3.5 py-1 font-mono text-[0.75rem] font-medium text-[#2563EB] backdrop-blur-md"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
-            <span>CONDOTEL COLLECTION · BY KEO SOKHENG</span>
+            <E k="hero.badge">CONDOTEL COLLECTION · BY KEO SOKHENG</E>
           </motion.div>
 
-          <motion.h1
+          <E
+            as={motion.h1}
+            k="hero.title"
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.95, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="mb-4 text-[clamp(2.8rem,7.2vw,6.25rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-[#0F172A]"
           >
             {config.heroTitle}
-          </motion.h1>
+          </E>
 
           <motion.p
             initial={{ opacity: 0, y: 24 }}
@@ -70,8 +73,8 @@ export function HeroSection({ config, onOpenModal }: HeroSectionProps) {
             transition={{ duration: 0.95, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="mb-7 text-[clamp(1rem,1.45vw,1.3rem)] tracking-[-0.015em]"
           >
-            <span className="font-medium text-[#0F172A]">{config.heroSubtitleLead} </span>
-            <span className="text-[#475569]">{config.heroSubtitleRest}</span>
+            <E k="hero.lead" className="font-medium text-[#0F172A]">{config.heroSubtitleLead}</E>{' '}
+            <E k="hero.rest" className="text-[#475569]">{config.heroSubtitleRest}</E>
           </motion.p>
 
           <motion.div
@@ -86,7 +89,7 @@ export function HeroSection({ config, onOpenModal }: HeroSectionProps) {
               onClick={() => onOpenModal({ type: 'search' })}
               className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#0F172A] px-7 py-3.5 text-[0.92rem] font-medium text-white shadow-[0_14px_30px_-6px_rgba(15,23,42,0.28)] transition-colors hover:bg-[#2563EB]"
             >
-              <span>{config.heroCtaLabel}</span>
+              <E k="hero.cta">{config.heroCtaLabel}</E>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </motion.button>
           </motion.div>
@@ -110,7 +113,9 @@ export function HeroSection({ config, onOpenModal }: HeroSectionProps) {
           style={{ y: buildingY, scale: buildingScale }}
           className="absolute -bottom-[6vh] left-1/2 z-[3] flex h-[58vh] w-[min(1020px,92vw)] -translate-x-1/2 items-end justify-center"
         >
-          <img
+          <E
+            as="img"
+            k="hero.image"
             src="/images/hero-building.jpg"
             alt="Modern brick-and-glass luxury Condotel tower rising through atmospheric clouds"
             className="hero-building-mask h-full w-full object-cover object-[center_22%] contrast-[1.03]"
@@ -134,6 +139,6 @@ export function HeroSection({ config, onOpenModal }: HeroSectionProps) {
           aria-hidden="true"
         />
       </div>
-    </section>
+    </E>
   );
 }

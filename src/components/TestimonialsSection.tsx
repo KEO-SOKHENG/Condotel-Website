@@ -1,3 +1,4 @@
+import { E, useStudio } from '../studio/E';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { Testimonial } from '../types';
@@ -8,21 +9,22 @@ interface TestimonialsSectionProps {
 
 export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) {
   const [active, setActive] = useState(0);
+  const { editable } = useStudio();
 
   useEffect(() => {
-    if (testimonials.length <= 1) return;
+    if (editable || testimonials.length <= 1) return;
     const timer = window.setInterval(() => {
       setActive((prev) => (prev + 1) % testimonials.length);
     }, 6500);
     return () => window.clearInterval(timer);
-  }, [testimonials.length]);
+  }, [editable, testimonials.length]);
 
   const safeIndex = active < testimonials.length ? active : 0;
   const current = testimonials[safeIndex] ?? testimonials[0];
   if (!current) return null;
 
   return (
-    <section id="testimonials" className="bg-[#F4F4F0] py-[clamp(5rem,9.5vw,9.5rem)]">
+    <E as="section" k="sec.testimonials" id="testimonials" className="bg-[#F4F4F0] py-[clamp(5rem,9.5vw,9.5rem)]">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10 lg:px-16">
         <motion.h2
           initial={{ opacity: 0, y: 26 }}
@@ -31,13 +33,15 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="mb-[clamp(2.5rem,5vw,4.25rem)] text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.06] font-normal tracking-[-0.03em]"
         >
-          <span className="text-[#0F172A]">Don’t Take </span>
-          <span className="text-[#64748B]">Our Word for It.</span>
+          <E k="testimonials.title1" className="text-[#0F172A]">{"Don’t Take"}</E>{' '}
+          <E k="testimonials.title2" className="text-[#64748B]">{"Our Word for It."}</E>
         </motion.h2>
 
         <div className="grid grid-cols-1 items-stretch gap-10 md:grid-cols-2 md:gap-20">
           <div className="aspect-[4/4.8] overflow-hidden border border-[#E8E8E3]">
-            <img
+            <E
+              as="img"
+              k="testimonials.image"
               src="/images/testimonial-portrait.jpg"
               alt="Smiling Condotel clients on a classic city street"
               className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
@@ -89,12 +93,12 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="flex flex-1 flex-col justify-between gap-10"
                 >
-                  <blockquote className="font-serif text-[clamp(1.3rem,2.05vw,1.78rem)] leading-[1.48] font-normal text-[#0F172A]">
+                  <E as="blockquote" k={`testimonial.${current.id}.quote`} className="font-serif text-[clamp(1.3rem,2.05vw,1.78rem)] leading-[1.48] font-normal text-[#0F172A]">
                     {current.quote}
-                  </blockquote>
+                  </E>
 
                   <div className="flex items-center gap-3 font-mono text-[0.85rem] font-semibold tracking-[0.14em] text-[#0F172A] uppercase">
-                    <span>{current.author}</span>
+                    <E k={`testimonial.${current.id}.author`}>{current.author}</E>
                     <span className="text-[#94A3B8]" aria-hidden="true">/</span>
                     <span className="tracking-[0.12em] text-[#2563EB]" aria-label={`${current.rating} out of 5 stars`}>
                       {'★'.repeat(current.rating)}
@@ -106,6 +110,6 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
           </div>
         </div>
       </div>
-    </section>
+    </E>
   );
 }

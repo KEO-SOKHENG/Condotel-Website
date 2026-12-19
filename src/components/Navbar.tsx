@@ -1,3 +1,4 @@
+import { E } from '../studio/E';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -79,19 +80,19 @@ export function Navbar({ onOpenModal }: NavbarProps) {
               onClick={() => onOpenModal({ type: 'search' })}
               className="cursor-pointer text-[0.88rem] font-medium text-[#0F172A] transition-colors hover:text-[#2563EB]"
             >
-              Search
+              <E k="nav.search">Search</E>
             </button>
             <a
               href="#neighborhoods"
               className="text-[0.88rem] font-medium text-[#0F172A] transition-colors hover:text-[#2563EB]"
             >
-              Locations
+              <E k="nav.locations">Locations</E>
             </a>
             <a
               href="#for-partners"
               className="text-[0.88rem] font-medium text-[#0F172A] transition-colors hover:text-[#2563EB]"
             >
-              Owners
+              <E k="nav.owners">Owners</E>
             </a>
 
             {DROPDOWNS.map((group) => (
@@ -100,7 +101,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                   type="button"
                   className="inline-flex cursor-pointer items-center gap-1 py-1 text-[0.88rem] font-medium text-[#0F172A] transition-colors hover:text-[#2563EB]"
                 >
-                  <span>{group.label}</span>
+                  <E k={`nav.${group.label.toLowerCase()}`}>{group.label}</E>
                   <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" />
                 </button>
                 <div className="invisible absolute top-full -left-3 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">

@@ -76,6 +76,26 @@ func envInt(key string, fallback int) int {
 // RunMigrations ensures all TiDB tables exist on startup.
 func RunMigrations(conn *sql.DB) error {
 	statements := []string{
+		`CREATE TABLE IF NOT EXISTS studio_pages (
+			page_key VARCHAR(40) PRIMARY KEY,
+			draft_document MEDIUMTEXT NOT NULL,
+			published_document MEDIUMTEXT NOT NULL,
+			version INT NOT NULL,
+			published_version INT NOT NULL
+		)`,
+		`CREATE TABLE IF NOT EXISTS studio_versions (
+			id BIGINT AUTO_INCREMENT PRIMARY KEY,
+			version_number INT NOT NULL,
+			author VARCHAR(255) NOT NULL,
+			document MEDIUMTEXT NOT NULL,
+			created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+		)`,
+		`CREATE TABLE IF NOT EXISTS studio_media (
+			id BIGINT AUTO_INCREMENT PRIMARY KEY,
+			content_type VARCHAR(40) NOT NULL,
+			data MEDIUMBLOB NOT NULL,
+			created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+		)`,
 		`CREATE TABLE IF NOT EXISTS site_settings (
 			id INT PRIMARY KEY DEFAULT 1,
 			brand_name VARCHAR(120) NOT NULL DEFAULT 'CONDOTEL',

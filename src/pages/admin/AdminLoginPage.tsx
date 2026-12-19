@@ -19,7 +19,7 @@ export function AdminLoginPage() {
     setLoading(true);
     try {
       await adminLogin(email, password);
-      navigate('/admin/properties', { replace: true });
+      navigate('/admin/studio', { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Invalid email or password');
     } finally {

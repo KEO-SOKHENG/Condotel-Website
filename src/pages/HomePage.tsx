@@ -1,4 +1,8 @@
 import { useEffect, useState } from 'react';
+import { StudioContext } from '../studio/E';
+import { buildCss, normalizeDoc } from '../studio/doc';
+import { isCanvasWindow, useCanvas } from '../studio/useCanvas';
+import { fetchPublishedDoc, readCachedDoc } from '../services/studioService';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Navbar } from '../components/Navbar';
 import { HeroSection } from '../components/HeroSection';
@@ -24,6 +28,11 @@ export function HomePage() {
   const [testimonials, setTestimonials] = useState<Testimonial[]>(FALLBACK_TESTIMONIALS);
   const [articles, setArticles] = useState<Article[]>(FALLBACK_ARTICLES);
 
+  const [editable] = useState(isCanvasWindow);
+  const draft = useCanvas(editable);
+  const [published, setPublished] = useState(readCachedDoc);
+  const doc = editable ? draft : normalizeDoc(published);
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 140,
@@ -35,9 +44,12 @@ export function HomePage() {
     fetchSiteConfig().then(setConfig);
     fetchTestimonials().then(setTestimonials);
     fetchArticles().then(setArticles);
+    fetchPublishedDoc().then((next) => next && setPublished(next));
   }, []);
 
   return (
+    <StudioContext.Provider value={{ doc, editable }}>
+    <style>{buildCss(doc)}</style>
     <div id="top" className="min-h-screen bg-[#FAFAF8] text-[#0F172A]">
       <motion.div
         style={{ scaleX }}
@@ -47,7 +59,7 @@ export function HomePage() {
 
       <Navbar onOpenModal={setModal} />
 
-      <main>
+      <main className="flex flex-col">
         <HeroSection config={config} onOpenModal={setModal} />
         <EditorialSections config={config} onOpenModal={setModal} />
         <TestimonialsSection testimonials={testimonials} />
@@ -59,5 +71,6 @@ export function HomePage() {
 
       <Modals modal={modal} onClose={() => setModal({ type: 'none' })} />
     </div>
+    </StudioContext.Provider>
   );
 }
