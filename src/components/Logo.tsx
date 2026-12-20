@@ -22,13 +22,10 @@ export function CondotelLogo({ className = '', variant = 'solid', dark = false }
 
   return (
     <span className={`inline-flex items-center gap-2 select-none ${className}`}>
-      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#2563EB] shadow-[0_0_20px_-4px_rgba(37,99,235,0.55)]">
-        <svg viewBox="0 0 24 24" className="h-4 w-4 text-white" fill="none" aria-hidden="true">
-          <path d="M7 5H11.5L18.5 12L11.5 19H7L14 12L7 5Z" fill="currentColor" />
-        </svg>
-      </span>
+      {/* Made from Brand-Assets/image.png by scripts/sync-brand.mjs */}
+      <img src="/images/logo.png" alt="" width={32} height={32} className="-my-0.5 h-8 w-8" />
       <span
-        className={`font-sans text-[1.05rem] font-extrabold tracking-[-0.03em] uppercase ${
+        className={`font-sans text-[1.05rem] font-extrabold tracking-[-0.03em] uppercase transition-colors duration-300 ${
           dark ? 'text-white' : 'text-[#0F172A]'
         }`}
       >

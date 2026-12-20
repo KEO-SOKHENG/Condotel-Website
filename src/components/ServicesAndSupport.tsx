@@ -7,7 +7,6 @@ interface ServicesAndSupportProps {
   onOpenModal: (modal: ActiveModal) => void;
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const SERVICES = [
   {
@@ -66,10 +65,6 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
               <E k="services.eyebrow">Services</E>
             </span>
             <motion.h2
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.8, ease: EASE }}
               className="text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.06] font-normal tracking-[-0.03em]"
             >
               <E k="services.title1" className="block text-white">{"How Condotel"}</E>
@@ -82,10 +77,6 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
               <motion.button
                 key={item.label}
                 type="button"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.75, delay: idx * 0.08, ease: EASE }}
                 onClick={() => onOpenModal({ type: 'contact', topic: item.topic })}
                 className="group grid w-full cursor-pointer grid-cols-1 items-center gap-6 border-b border-white/15 py-[clamp(2rem,3.8vw,3.4rem)] text-left transition-all duration-300 hover:bg-white/[0.03] hover:pl-4 md:grid-cols-[minmax(260px,44%)_1fr]"
               >
@@ -132,10 +123,6 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
         <div className="mx-auto max-w-[1400px] px-5 md:px-10 lg:px-16">
           <div className="mb-[clamp(3rem,5.5vw,4.75rem)] grid grid-cols-1 items-end gap-10 md:grid-cols-2 md:gap-20">
             <motion.h2
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.8, ease: EASE }}
               className="text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.06] font-normal tracking-[-0.03em]"
             >
               <E k="support.title1" className="block text-white">{"Support Beyond"}</E>
@@ -165,10 +152,6 @@ export function ServicesAndSupport({ onOpenModal }: ServicesAndSupportProps) {
             {SUPPORT_CARDS.map((card, idx) => (
               <motion.article
                 key={card.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.8, delay: idx * 0.1, ease: EASE }}
                 className="group relative aspect-[3/4.15] overflow-hidden border border-white/10 bg-[#1E293B]"
               >
                 <E

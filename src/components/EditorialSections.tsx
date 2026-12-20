@@ -8,7 +8,6 @@ interface EditorialSectionsProps {
   onOpenModal: (modal: ActiveModal) => void;
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const CHEVRONS = [
   {
@@ -55,10 +54,6 @@ export function EditorialSections({ config, onOpenModal }: EditorialSectionsProp
         <div className="mx-auto max-w-[1400px] px-5 md:px-10 lg:px-16">
           <div className="mb-[clamp(3.5rem,6.5vw,6rem)] grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(180px,34%)_1fr] md:gap-16">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.75, ease: EASE }}
             >
               <span className="inline-flex items-center gap-2 font-mono text-[0.8rem] font-medium tracking-wide text-[#2563EB] uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
@@ -67,10 +62,6 @@ export function EditorialSections({ config, onOpenModal }: EditorialSectionsProp
             </motion.div>
 
             <motion.h2
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.85, delay: 0.08, ease: EASE }}
               className="text-[clamp(1.75rem,3.1vw,2.75rem)] leading-[1.22] font-normal tracking-[-0.025em]"
             >
               <E k="why.strong" className="text-[#0F172A]">{config.whyLeadStrong}</E>{' '}
@@ -79,10 +70,6 @@ export function EditorialSections({ config, onOpenModal }: EditorialSectionsProp
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.98 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.95, ease: EASE }}
             className="aspect-[16/8.5] w-full overflow-hidden border border-[#E8E8E3] shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)]"
           >
             <E
@@ -101,10 +88,6 @@ export function EditorialSections({ config, onOpenModal }: EditorialSectionsProp
       <E as="section" k="sec.philosophy" id="philosophy" className="bg-[#FAFAF8] pt-[clamp(2.5rem,5vw,5rem)] pb-[clamp(5rem,9.5vw,9.5rem)]">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10 lg:px-16">
           <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, ease: EASE }}
             className="mb-[clamp(3rem,5.5vw,4.75rem)] text-center"
           >
             <h2 className="text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.06] font-normal tracking-[-0.03em]">
@@ -117,10 +100,6 @@ export function EditorialSections({ config, onOpenModal }: EditorialSectionsProp
             {CHEVRONS.map((item, idx) => (
               <motion.div
                 key={item.src}
-                initial={{ opacity: 0, x: -34 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.8, delay: idx * 0.1, ease: EASE }}
                 className={`chevron-mask group relative h-[clamp(260px,34vw,490px)] overflow-hidden ${
                   idx > 0 ? 'md:-ml-[6%]' : ''
                 }`}
@@ -138,10 +117,6 @@ export function EditorialSections({ config, onOpenModal }: EditorialSectionsProp
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
             className="mx-auto max-w-[780px] text-center"
           >
             <p className="text-[clamp(1.2rem,1.9vw,1.65rem)] leading-[1.42] tracking-[-0.02em]">
@@ -157,10 +132,6 @@ export function EditorialSections({ config, onOpenModal }: EditorialSectionsProp
         <div className="mx-auto max-w-[1400px] px-5 md:px-10 lg:px-16">
           <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-[minmax(260px,38%)_1fr] md:gap-16">
             <motion.div
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.8, ease: EASE }}
               className="md:sticky md:top-28"
             >
               <h2 className="text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.06] font-normal tracking-[-0.03em]">
@@ -188,10 +159,6 @@ export function EditorialSections({ config, onOpenModal }: EditorialSectionsProp
               {STEPS.map((step, idx) => (
                 <motion.div
                   key={step.num}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.75, delay: idx * 0.1, ease: EASE }}
                   className={`group relative border-t border-[#E8E8E3] py-9 ${
                     idx === STEPS.length - 1 ? 'border-b' : ''
                   }`}
@@ -222,10 +189,6 @@ export function EditorialSections({ config, onOpenModal }: EditorialSectionsProp
                 <E k="partners.eyebrow">For Owners</E>
               </span>
               <motion.div
-                initial={{ opacity: 0, y: 30, scale: 0.98 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.9, ease: EASE }}
                 className="hidden aspect-[3/4] w-[78%] overflow-hidden border border-[#E8E8E3] md:block"
               >
                 <E
@@ -241,10 +204,6 @@ export function EditorialSections({ config, onOpenModal }: EditorialSectionsProp
 
             <div className="flex flex-col gap-10">
               <motion.h2
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.8, ease: EASE }}
                 className="text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.06] font-normal tracking-[-0.03em]"
               >
                 <E k="partners.title1" className="text-[#0F172A]">{"Don’t Just Rent a Stay."}</E>{' '}
@@ -252,10 +211,6 @@ export function EditorialSections({ config, onOpenModal }: EditorialSectionsProp
               </motion.h2>
 
               <motion.div
-                initial={{ opacity: 0, y: 28, scale: 0.98 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
                 className="aspect-[16/10] w-full overflow-hidden border border-[#E8E8E3]"
               >
                 <E

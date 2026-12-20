@@ -12,6 +12,8 @@ import { ServicesAndSupport } from '../components/ServicesAndSupport';
 import { BlogAndBanner } from '../components/BlogAndBanner';
 import { Footer } from '../components/Footer';
 import { Modals } from '../components/Modals';
+import { useScrollMotion } from '../hooks/useScrollMotion';
+import { useTheme } from '../hooks/useTheme';
 import {
   FALLBACK_ARTICLES,
   FALLBACK_SITE_CONFIG,
@@ -32,6 +34,9 @@ export function HomePage() {
   const draft = useCanvas(editable);
   const [published, setPublished] = useState(readCachedDoc);
   const doc = editable ? draft : normalizeDoc(published);
+
+  useScrollMotion(!editable);
+  const { isDark, toggleTheme } = useTheme();
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -60,7 +65,7 @@ export function HomePage() {
       <Navbar onOpenModal={setModal} />
 
       <main className="flex flex-col">
-        <HeroSection config={config} onOpenModal={setModal} />
+        <HeroSection config={config} isDark={isDark} onToggleTheme={toggleTheme} onOpenModal={setModal} />
         <EditorialSections config={config} onOpenModal={setModal} />
         <TestimonialsSection testimonials={testimonials} />
         <ServicesAndSupport onOpenModal={setModal} />

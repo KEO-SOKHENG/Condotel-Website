@@ -33,6 +33,12 @@
     color: #0F172A;
   }
 
+  /* Lenis clips <html> while a popup is open. That turns <body> into its own scroll box,
+     which unsticks the hero behind the popup. The body's overflow:hidden already locks scrolling. */
+  html.lenis.lenis-stopped {
+    overflow: visible !important;
+  }
+
   body {
     overflow-x: hidden;
     background-color: #FAFAF8;
@@ -45,23 +51,19 @@
   }
 }
 
-/* Custom subtle scrollbar matching Portfolio */
+/* Hide page scrollbar across all browsers while preserving scrolling */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #F3F4F1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* Portfolio Glassmorphism Utilities */
@@ -75,6 +77,24 @@
   background: rgba(255, 255, 255, 0.9);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
+}
+
+/* Light caught by the edge of the menu bar glass (GlassSurface.tsx) */
+.glass-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.25) 30%,
+    rgba(255, 255, 255, 0.12) 62%,
+    rgba(255, 255, 255, 0.7)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
 }
 
 /* Atmospheric Hero Sky tinted to Portfolio Royal Blue + Warm Off-White */
@@ -128,4 +148,189 @@
 /* Signature Chevron Photo Mask */
 .chevron-mask {
   clip-path: polygon(0% 0%, 76% 0%, 100% 50%, 76% 100%, 0% 100%, 24% 50%);
+}
+
+/* The cloud round the tower on the home page. */
+.hero-cloud img {
+  animation: hero-cloud-drift 14s ease-in-out infinite paused;
+}
+.hero-cloud:hover img {
+  animation-play-state: running;
+}
+@keyframes hero-cloud-drift {
+  25% { transform: translateX(3%); }
+  75% { transform: translateX(-3%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cloud img { animation: none; }
+}
+
+/* The first two sections of the home page are for looking at: no text or picture selection. */
+header,
+main > section:nth-of-type(-n + 2) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+main > section:nth-of-type(-n + 2) img {
+  -webkit-user-drag: none;
+}
+
+/* =========================================================
+   NIGHT SKY ATMOSPHERE (Stars, Shooting Stars, Fireflies)
+   ========================================================= */
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.25);
+  }
+}
+
+.night-star {
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.72);
+  animation-name: starTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes shootingStarStreak {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(0.3);
+  }
+  4% {
+    opacity: 1;
+    transform: translate3d(-45px, 28px, 0) rotate(-32deg) scaleX(1);
+  }
+  16% {
+    opacity: 0;
+    transform: translate3d(-340px, 212px, 0) rotate(-32deg) scaleX(0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-340px, 212px, 0) rotate(-32deg) scaleX(0.65);
+  }
+}
+
+.shooting-star {
+  width: 145px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(186, 224, 255, 0.72) 32%, transparent 100%);
+  filter: drop-shadow(0 0 6px rgba(191, 219, 254, 0.95));
+  opacity: 0;
+  animation-name: shootingStarStreak;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-iteration-count: infinite;
+}
+
+.shooting-star::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 10px 3px rgba(224, 242, 254, 0.95);
+}
+
+@keyframes fireflyDrift {
+  0%, 100% {
+    opacity: 0.12;
+    transform: translate3d(0, 0, 0) scale(0.75);
+  }
+  25% {
+    opacity: 0.95;
+    transform: translate3d(22px, -18px, 0) scale(1.25);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translate3d(-14px, -34px, 0) scale(0.9);
+  }
+  75% {
+    opacity: 0.9;
+    transform: translate3d(18px, -12px, 0) scale(1.2);
+  }
+}
+
+.night-firefly {
+  background: radial-gradient(circle, #FFFBEB 0%, #FDE047 45%, rgba(250, 204, 21, 0) 100%);
+  box-shadow: 0 0 10px 3px rgba(253, 224, 71, 0.7), 0 0 22px 6px rgba(245, 158, 11, 0.35);
+  animation-name: fireflyDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* =========================================================
+   SITE-WIDE DARK MODE THEME TRANSITIONS
+   ========================================================= */
+html,
+body,
+#top,
+main section {
+  transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.6s ease;
+}
+
+html.dark,
+html.dark body,
+html.dark #top {
+  background-color: #090F1E !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .bg-\[\#FAFAF8\],
+html.dark .bg-white {
+  background-color: #0B1222 !important;
+}
+
+html.dark .bg-\[\#F4F4F0\] {
+  background-color: #111A2E !important;
+}
+
+html.dark .text-\[\#0F172A\] {
+  color: #F8FAFC !important;
+}
+
+html.dark .text-\[\#334155\],
+html.dark .text-\[\#475569\] {
+  color: #CBD5E1 !important;
+}
+
+html.dark .text-\[\#64748B\] {
+  color: #94A3B8 !important;
+}
+
+html.dark .border-\[\#E8E8E3\],
+html.dark .border-\[\#D5D5CF\] {
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+html.dark .glass {
+  background: rgba(11, 18, 34, 0.78) !important;
+}
+
+html.dark header nav a,
+html.dark header nav button {
+  color: #E2E8F0 !important;
+}
+
+html.dark header nav a:hover,
+html.dark header nav button:hover {
+  color: #60A5FA !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-star,
+  .shooting-star,
+  .night-firefly {
+    animation: none !important;
+  }
 }

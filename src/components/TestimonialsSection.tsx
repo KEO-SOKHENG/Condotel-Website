@@ -27,10 +27,6 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
     <E as="section" k="sec.testimonials" id="testimonials" className="bg-[#F4F4F0] py-[clamp(5rem,9.5vw,9.5rem)]">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10 lg:px-16">
         <motion.h2
-          initial={{ opacity: 0, y: 26 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="mb-[clamp(2.5rem,5vw,4.25rem)] text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.06] font-normal tracking-[-0.03em]"
         >
           <E k="testimonials.title1" className="text-[#0F172A]">{"Don’t Take"}</E>{' '}

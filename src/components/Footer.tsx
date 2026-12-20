@@ -3,7 +3,6 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { CondotelLogo } from './Logo';
 import { subscribeNewsletter } from '../services/api';
 import type { ActiveModal, SiteConfig } from '../types';
 
@@ -194,20 +193,11 @@ export function Footer({ config, onOpenModal }: FooterProps) {
 
         {/* Monumental CONDOTEL Wordmark */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="mb-[clamp(2.5rem,5vw,4rem)] flex flex-wrap items-end justify-between gap-6"
         >
           <span className="font-sans text-[clamp(3.2rem,9.5vw,8.2rem)] leading-[0.88] font-extrabold tracking-[-0.045em] text-white select-none">
             CONDOTEL<span className="text-[#2563EB]">.</span>
           </span>
-          <div className="flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-mono text-[0.76rem] text-slate-300">
-            <CondotelLogo dark className="scale-90" />
-            <span className="text-white/30">|</span>
-            <E k="footer.credit">Crafted by KEO SOKHENG</E>
-          </div>
         </motion.div>
 
         {/* Legal Strip */}

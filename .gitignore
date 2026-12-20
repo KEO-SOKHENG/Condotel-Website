@@ -4,3 +4,5 @@ dist/
 .env
 .env.local
 backend-go/server.exe
+scripts/old-tour/
+scripts/tour-building.jpg

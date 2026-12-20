@@ -8,7 +8,6 @@ interface BlogAndBannerProps {
   onOpenModal: (modal: ActiveModal) => void;
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const NEIGHBORHOODS = [
   {
@@ -33,10 +32,6 @@ export function BlogAndBanner({ articles, onOpenModal }: BlogAndBannerProps) {
         <div className="mx-auto max-w-[1400px] px-5 md:px-10 lg:px-16">
           <div className="mb-[clamp(3rem,5.5vw,4.75rem)] grid grid-cols-1 items-end gap-10 md:grid-cols-2 md:gap-20">
             <motion.h2
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.8, ease: EASE }}
               className="text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.06] font-normal tracking-[-0.03em]"
             >
               <E k="blog.title1" className="block text-[#0F172A]">{"Journal"}</E>
@@ -61,13 +56,9 @@ export function BlogAndBanner({ articles, onOpenModal }: BlogAndBannerProps) {
           </div>
 
           <div className="border-t border-[#E8E8E3]">
-            {articles.map((article, idx) => (
+            {articles.map((article) => (
               <motion.article
                 key={article.id}
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.75, delay: idx * 0.08, ease: EASE }}
                 className="group grid grid-cols-1 items-center gap-8 border-b border-[#E8E8E3] py-[clamp(2.25rem,4vw,3.5rem)] md:grid-cols-[44%_1fr] md:gap-16"
               >
                 <div className="flex flex-col items-start gap-4">
@@ -105,7 +96,7 @@ export function BlogAndBanner({ articles, onOpenModal }: BlogAndBannerProps) {
       </E>
 
       {/* 11. FULL-BLEED LIFESTYLE BANNER CTA */}
-      <E as="section" k="sec.cta" className="relative flex min-h-[clamp(480px,68vh,720px)] items-center justify-center overflow-hidden px-5 py-20 text-center md:px-10">
+      <E as="section" k="sec.cta" className="relative flex bg-[#0F172A] min-h-[clamp(480px,68vh,720px)] items-center justify-center overflow-hidden px-5 py-20 text-center md:px-10">
         <div className="absolute inset-0 z-[1]">
           <E
             as="img"
@@ -119,10 +110,6 @@ export function BlogAndBanner({ articles, onOpenModal }: BlogAndBannerProps) {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.85, ease: EASE }}
           className="relative z-[2] flex max-w-[820px] flex-col items-center gap-9"
         >
           <h2 className="text-[clamp(2.6rem,5.2vw,4.6rem)] leading-[1.06] font-normal tracking-[-0.03em]">

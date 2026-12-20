@@ -98,6 +98,7 @@ export function Modals({ modal, onClose }: ModalsProps) {
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
+            data-lenis-prevent
             className={`max-h-[90vh] w-full overflow-y-auto border border-[#E8E8E3] bg-[#FAFAF8] p-7 text-[#0F172A] shadow-[0_32px_80px_rgba(15,23,42,0.3)] md:p-10 ${
               isWide ? 'max-w-[860px]' : 'max-w-[520px]'
             }`}
