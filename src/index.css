@@ -54,8 +54,14 @@
 /* Hide page scrollbar across all browsers while preserving scrolling */
 html,
 body {
-  scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+@supports (scrollbar-width: none) {
+  html,
+  body {
+    scrollbar-width: none;
+  }
 }
 
 html::-webkit-scrollbar,
@@ -171,8 +177,10 @@ main > section:nth-of-type(-n + 2) {
   -webkit-user-select: none;
   user-select: none;
 }
-main > section:nth-of-type(-n + 2) img {
-  -webkit-user-drag: none;
+@supports (-webkit-user-drag: none) {
+  main > section:nth-of-type(-n + 2) img {
+    -webkit-user-drag: none;
+  }
 }
 
 /* =========================================================
