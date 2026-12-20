@@ -1,0 +1,40 @@
+name: Go Race Detector & Vet
+
+on:
+  push:
+    paths:
+      - "backend-go/**"
+      - ".github/workflows/go-race.yml"
+  pull_request:
+    paths:
+      - "backend-go/**"
+      - ".github/workflows/go-race.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  go-race:
+    name: Go Vet & Race Tests (Ubuntu)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend-go
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: backend-go/go.mod
+          cache-dependency-path: backend-go/go.sum
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Run go test with race detector
+        env:
+          CGO_ENABLED: "1"
+        run: go test -race -count=1 ./...
